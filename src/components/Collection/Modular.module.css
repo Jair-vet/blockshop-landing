@@ -1,0 +1,147 @@
+.section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 0;
+  border-top: 1px solid var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.body {
+  font-size: 1rem;
+  color: var(--gray-500);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+
+.specs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-left: 2px solid var(--accent);
+}
+
+.specs span {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.specs strong {
+  font-size: 0.9rem;
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* Visual — baseplate */
+.visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.baseplate {
+  position: relative;
+  width: 320px;
+  height: 280px;
+  background: #111;
+  border: 1px solid var(--gray-200);
+  /* Neon glow */
+  box-shadow:
+    0 0 40px rgba(230, 57, 70, 0.08),
+    0 0 80px rgba(230, 57, 70, 0.04),
+    inset 0 0 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 8px;
+}
+
+/* Grid de studs del baseplate */
+.baseplateStuds {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+
+.stud {
+  background: #1a1a1a;
+  border-radius: 50%;
+  border: 1px solid #222;
+}
+
+/* Contenedor de bloques sobre el baseplate */
+.blocksContainer {
+  position: absolute;
+  inset: 0;
+}
+
+.block {
+  position: absolute;
+  height: 22px;
+  border-radius: 2px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 3px;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.15s ease;
+}
+
+.blockStud {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px 2px 0 0;
+  flex-shrink: 0;
+  margin-top: -6px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .visual {
+    order: -1;
+  }
+}

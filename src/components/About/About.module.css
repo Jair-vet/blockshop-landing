@@ -1,0 +1,147 @@
+.about {
+  padding: 10rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.bgShape {
+  position: absolute;
+  top: 50%;
+  right: -20%;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.06) 0%, transparent 70%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.body {
+  font-size: 1rem;
+  color: var(--gray-500);
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+/* Stats row */
+.stats {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Visual side */
+.visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+}
+
+.grid3d {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 14px;
+}
+
+.cube {
+  width: 72px;
+  height: 72px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  animation: cubeFloat 3s ease-in-out infinite alternate;
+  transition: border-color 0.3s ease;
+}
+
+.cube:hover {
+  border-color: var(--accent);
+}
+
+.cube:nth-child(even) {
+  background: var(--gray-200);
+}
+
+.cube:nth-child(5) {
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.cube:nth-child(2),
+.cube:nth-child(8) {
+  background: var(--gray-300);
+}
+
+.visualLine {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+@keyframes cubeFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .visual {
+    order: -1;
+  }
+  .stats {
+    gap: 1.5rem;
+  }
+}

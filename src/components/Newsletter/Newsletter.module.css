@@ -1,0 +1,139 @@
+.newsletter {
+  padding: 10rem 0;
+  border-top: 1px solid var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo diferenciado sutil */
+.newsletter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(230, 57, 70, 0.02) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--gray-500);
+  line-height: 1.7;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldGroup {
+  display: flex;
+  gap: 0;
+}
+
+.input {
+  flex: 1;
+  padding: 1rem 1.2rem;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-right: none;
+  color: var(--white);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.input:focus {
+  background: var(--gray-200);
+  border-color: var(--gray-300);
+}
+
+.input.inputError {
+  border-color: var(--accent);
+}
+
+.input::placeholder {
+  color: var(--gray-300);
+}
+
+.button {
+  padding: 1rem 2rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: #c62a35;
+}
+
+.errorMsg {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.success span {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.success p {
+  font-size: 0.95rem;
+  color: var(--gray-500);
+}
+
+@media (max-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .fieldGroup {
+    flex-direction: column;
+  }
+  .input {
+    border-right: 1px solid var(--gray-200);
+    border-bottom: none;
+  }
+  .input.inputError {
+    border-color: var(--accent);
+  }
+}

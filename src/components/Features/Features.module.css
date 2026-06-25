@@ -1,0 +1,178 @@
+.features {
+  padding: 10rem 0;
+  border-top: 1px solid var(--gray-100);
+}
+
+.header {
+  margin-bottom: 5rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.card {
+  padding: 2.5rem 2rem;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
+/* Glow interior sutil en reposo */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(230, 57, 70, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-8px);
+  /* Neon glow principal */
+  box-shadow:
+    0 0 0 1px rgba(230, 57, 70, 0.4),
+    0 0 20px rgba(230, 57, 70, 0.25),
+    0 0 50px rgba(230, 57, 70, 0.12),
+    0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px rgba(230, 57, 70, 0.6),
+    0 0 20px rgba(230, 57, 70, 0.3);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.cardNum {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--gray-300);
+  transition: color 0.3s ease;
+}
+
+.card:hover .cardNum {
+  color: var(--accent);
+}
+
+.cardIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  opacity: 0.6;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.card:hover .cardIcon {
+  opacity: 1;
+  /* Neon glow en el icono */
+  filter: drop-shadow(0 0 6px rgba(230, 57, 70, 0.8)) drop-shadow(0 0 12px rgba(230, 57, 70, 0.4));
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.card:hover .cardTitle {
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.cardBody {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.cardCta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .cardCta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cardCta svg {
+  transition: transform 0.3s ease;
+}
+
+.card:hover .cardCta svg {
+  transform: translateX(4px);
+}
+
+.cardLine {
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease, width 0.4s ease;
+  /* Neon en la línea inferior */
+  box-shadow: 0 0 6px rgba(230, 57, 70, 0.6);
+}
+
+.card:hover .cardLine {
+  opacity: 1;
+  width: 5rem;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,435 @@
+.section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 0;
+  border-top: 1px solid var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow de fondo */
+.bgGlow {
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header {
+  margin-bottom: 5rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--gray-500);
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+/* =====================
+   CSS Lego Minifig Art
+   ===================== */
+
+.figureWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Cabeza */
+.head {
+  width: 56px;
+  height: 52px;
+  background: #2a2a2a;
+  border-radius: 8px 8px 4px 4px;
+  border: 1px solid #444;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Neon glow sutil */
+  box-shadow: 0 0 12px rgba(230, 57, 70, 0.12);
+}
+
+.visor {
+  width: 36px;
+  height: 14px;
+  background: rgba(230, 57, 70, 0.15);
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(230, 57, 70, 0.3), inset 0 0 6px rgba(230, 57, 70, 0.1);
+}
+
+.studs {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.stud {
+  width: 16px;
+  height: 10px;
+  background: #2a2a2a;
+  border-radius: 4px 4px 0 0;
+  border: 1px solid #444;
+  border-bottom: none;
+}
+
+/* Cuello */
+.neck {
+  width: 20px;
+  height: 6px;
+  background: #1a1a1a;
+  border-left: 1px solid #333;
+  border-right: 1px solid #333;
+}
+
+/* Torso */
+.torso {
+  width: 68px;
+  height: 60px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 3px 3px 0 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(230, 57, 70, 0.08);
+}
+
+.torsoDetail {
+  width: 44px;
+  height: 2px;
+  background: rgba(230, 57, 70, 0.5);
+  box-shadow: 0 0 6px rgba(230, 57, 70, 0.4);
+  margin-bottom: 6px;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-family: 'Inter', sans-serif;
+  text-shadow: 0 0 8px rgba(230, 57, 70, 0.6);
+}
+
+/* Brazos */
+.armLeft,
+.armRight {
+  position: absolute;
+  top: 4px;
+  width: 14px;
+  height: 44px;
+  background: #222;
+  border: 1px solid #333;
+  border-radius: 3px;
+}
+
+.armLeft {
+  left: -15px;
+  transform: rotate(6deg);
+  transform-origin: top center;
+}
+
+.armRight {
+  right: -15px;
+  transform: rotate(-6deg);
+  transform-origin: top center;
+}
+
+/* Manos */
+.handLeft,
+.handRight {
+  position: absolute;
+  bottom: -8px;
+  width: 14px;
+  height: 12px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 3px 3px 5px 5px;
+}
+
+.handLeft {
+  left: -15px;
+}
+
+.handRight {
+  right: -15px;
+}
+
+/* Piernas */
+.legs {
+  width: 68px;
+  height: 48px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.legLeft,
+.legRight {
+  width: 30px;
+  height: 48px;
+  background: #e63946;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: absolute;
+}
+
+.legLeft {
+  left: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(to bottom, #e63946, #c62a35);
+  box-shadow: inset 2px 0 4px rgba(0,0,0,0.2);
+}
+
+.legRight {
+  right: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(to bottom, #e63946, #c62a35);
+  box-shadow: inset -2px 0 4px rgba(0,0,0,0.2);
+}
+
+/* Pies */
+.footLeft,
+.footRight {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 10px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 2px 4px 4px 2px;
+}
+
+.footLeft {
+  left: -2px;
+}
+
+.footRight {
+  right: -2px;
+  border-radius: 4px 2px 2px 4px;
+}
+
+/* Base / plataforma */
+.base {
+  width: 100px;
+  height: 18px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 3px;
+  padding: 4px 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.baseStuds {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.baseStud {
+  width: 10px;
+  height: 7px;
+  background: #222;
+  border-radius: 2px 2px 0 0;
+  border: 1px solid #333;
+}
+
+/* Etiqueta */
+.tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 16px;
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  background: rgba(230, 57, 70, 0.04);
+  box-shadow: 0 0 12px rgba(230, 57, 70, 0.08);
+}
+
+.tag span {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gray-500);
+}
+
+.tag strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+/* ========================
+   Edition cards (derecha)
+   ======================== */
+
+.editions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.editionsTitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+}
+
+.editionCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-left: 2px solid var(--accent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editionCard:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px rgba(230, 57, 70, 0.2),
+    0 0 20px rgba(230, 57, 70, 0.08);
+}
+
+.editionLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.editionNum {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-family: 'Inter', monospace;
+}
+
+.editionName {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+.editionYear {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.editionRight {
+  text-align: right;
+}
+
+.editionPieces {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.editionPiecesLabel {
+  font-size: 0.7rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ctaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.ctaNote {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+}
+
+.ctaBtn:hover {
+  background: #c62a35;
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.4);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .figureWrap {
+    order: -1;
+  }
+}
